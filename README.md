@@ -93,9 +93,9 @@ use the normal image-exists checks for every version.
 [fish]: https://fishshell.com
 [fisher]: https://github.com/jorgebucaran/fisher
 [fishtape]: https://github.com/jorgebucaran/fishtape
-[Dockerfile]: ./Dockerfile
-[CONTRIBUTING.md]: ./CONTRIBUTING.md
-[RELEASE.md]: ./RELEASE.md
+[Dockerfile]: https://github.com/pure-fish/docker-fish/blob/main/Dockerfile
+[CONTRIBUTING.md]: https://github.com/pure-fish/docker-fish/blob/main/CONTRIBUTING.md
+[RELEASE.md]: https://github.com/pure-fish/docker-fish/blob/main/RELEASE.md
 
 [docker-pull]: https://img.shields.io/docker/pulls/purefish/docker-fish.svg?style=flat-square&logo=docker&label=pulls&color=2396ed
 [docker-size]: https://img.shields.io/docker/image-size/purefish/docker-fish?label=size&style=flat-square "Docker Image Size (latest by date)"
