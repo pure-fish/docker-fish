@@ -104,7 +104,7 @@ just build 3.7.1 3.21 false
 The Dockerfile supports two installation methods controlled by the `BUILD_USING_BINARY` argument:
 
 * **Package method** (`BUILD_USING_BINARY=false`): Fast builds using Alpine's pre-built Fish packages
-* **Binary method** (`BUILD_USING_BINARY=true`): Installs prebuilt Fish binaries from GitHub releases
+* **Binary method** (`BUILD_USING_BINARY=true`): Installs prebuilt Fish binaries from GitHub releases (`amd64` and `arm64` only)
 
 ### Multi-stage Build
 

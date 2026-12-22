@@ -204,7 +204,8 @@ jobs:
         if: steps.image-exist.outputs.PUBLISH == 'true'
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
-          platforms: 'linux/amd64,linux/arm64,linux/arm/v7'
+          # fish releases have no arm/v7 binary
+          platforms: ${{ matrix.version.binary && 'linux/amd64,linux/arm64' || 'linux/amd64,linux/arm64,linux/arm/v7' }}
           push: true
           context: .
           file: ./Dockerfile
