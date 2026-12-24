@@ -23,7 +23,37 @@ on:
         type: string
 
 jobs:
+  test-architecture:
+    permissions:
+      contents: read
+
+    name: Test fish binary runs natively on ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm] # native runners: no emulation can hide a wrong binary
+      fail-fast: false
+    env:
+      FISH_VERSION: 4.9.3
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Build image from binary
+        run: |
+          docker buildx build \
+            --load \
+            --build-context alpine=docker-image://alpine:edge \
+            --build-arg FISH_VERSION="$FISH_VERSION" \
+            --build-arg BUILD_USING_BINARY=true \
+            --tag "fish:$FISH_VERSION" \
+            .
+
+      - name: Test installed version match expected
+        run: docker run --rm "fish:$FISH_VERSION" 'fish --version' | grep --fixed-strings "$FISH_VERSION"
+
   build-image:
+    needs: test-architecture
     permissions:
       contents: read
       id-token: write # OIDC token for keyless signing
