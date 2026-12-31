@@ -24,7 +24,7 @@ RUN if [ "$BUILD_USING_BINARY" = "true" ]; then \
             curl \
             --fail \
             --location \
-            "${RELEASE_URL}/${FISH_VERSION}/fish-${FISH_VERSION}-linux-x86_64.tar.xz" \
+            "${RELEASE_URL}/${FISH_VERSION}/fish-${FISH_VERSION}-linux-$(apk --print-arch).tar.xz" \
         | tar -xJ \
         && cp ./fish /usr/local/bin/ \
         && apk del .build-deps; \
